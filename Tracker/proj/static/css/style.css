@@ -1,0 +1,87 @@
+body {
+    color: rgb(255, 255, 255);
+    background-color: rgb(31, 31, 31);
+}
+
+
+.chart-container {
+    width: 600px;   /* или любой другой размер */
+    height: 400px;  /* или любой другой размер */
+    margin: 0 auto; /* центрирование */
+    
+  }
+
+.chart-container {
+    background: linear-gradient(135deg, #060052 0%, #003393 100%, rgb(1, 86, 166));
+    padding: 20px;
+    border-radius: 25px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+
+
+.links {
+    color: rgb(0, 156, 137);
+    text-decoration: none;
+}
+
+
+
+/* Каждая карточка привычки */
+.box-container {
+    display: flex;
+    
+    
+    gap: 20px;
+    margin-bottom: 20px ;
+}
+
+/* ВАЖНО: убираем flex: 1 1 calc(...) и ставим фиксированную ширину */
+.box {
+    flex: 1 1 calc(33.333% - 20px); /* ← явная ширина вместо flex */
+    box-sizing: border-box;
+    border: 2px solid #333;
+    border-radius: 8px;
+    padding: 20px;
+    background-color: rgb(24, 24, 24);
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+.quizTitle {
+    text-align: center;
+    font-size: 25px;
+    font-family: 'Vollkorn Regular', sans-serif;
+    font-size: 25px;
+    margin-top: 0;
+    border-bottom: 2px solid #333;
+    padding-bottom: 10px;
+}
+
+.habit-details {
+    flex-grow: 1;
+    margin: 15px 0;
+}
+
+.habit-details p {
+    margin: 8px 0;
+    font-size: 16px;
+}
+
+.buttons {
+    margin-top: auto; /* прижимает кнопки к низу */
+    text-align: center;
+    padding-top: 15px;
+    border-top: 1px solid #666;
+}
+
+.buttons a {
+    color: #667eea;
+    text-decoration: none;
+    margin: 0 5px;
+    font-weight: bold;
+}
+
+.buttons a:hover {
+    text-decoration: underline;
+}

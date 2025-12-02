@@ -1,0 +1,147 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css\style.css' %}">
+</head>
+<body>
+    Профиль
+    Создать привычки:
+    <p></p>
+    <a href="time_habit_create">На время</a>
+    <p></p>
+    <a href="goal_habit_create">На цель</a>
+<div class="habits-container">
+    <h1>Ваши привычки на время:</h1>
+    
+    <div class="box-container">
+        {% for i in time_habits %}
+            <div class="box habbit_block">
+                <h2 class="quizTitle">{{ i.title }}</h2>
+                
+                <div class="habit-details">
+                    <p><strong>Начало:</strong> {{ i.start_date|default:"Не указано" }}</p>
+                    <p><strong>Окончание:</strong> {{ i.end_date|default:"Не указано" }}</p>
+                    
+                    <p><strong>Категория:</strong>
+                        {% for tag in i.tags.all %}
+                            {{ tag.name }}{% if not forloop.last %}, {% endif %}
+                        {% empty %}
+                            (нет тегов)
+                        {% endfor %}
+                    </p>
+                    
+                    
+                </div>
+                
+                <div class="buttons">
+                    <a href="{% url 'time_habit_delete' i.id %}">Удалить</a> |
+                    <a href="{% url 'time_habit_update' i.id %}">Изменить</a> |
+                    <a href="{% url 'time_habit_detail' i.id %}">Детали</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+
+ {{ timeHab_titles|json_script:"titlesData" }}
+ {{ time_dur|json_script:"durationsData" }}
+<div class="chart-container">
+  <canvas id="myChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const titles = JSON.parse(document.getElementById('titlesData').textContent);
+  const durations = JSON.parse(document.getElementById('durationsData').textContent);
+
+  const ctx = document.getElementById('myChart');
+  
+ new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: titles,
+        datasets: [
+            // Свечение
+            {
+                label: '',
+                data: durations ,
+                borderColor: 'rgba(0, 255, 157, 0.4)',
+                borderWidth: 2,
+                pointRadius: 0,
+                fill: false,
+                tension: 0.1
+            },
+            // Основная линия
+            {
+                label: 'Время выполнения задач',
+                data: durations,
+                backgroundColor: 'rgba(96, 2, 49, 1)',
+                borderColor: 'rgba(0, 255, 157, 1)',
+                borderWidth: 3,
+                pointBackgroundColor: 'rgba(0, 255, 157, 1)',
+                pointBorderColor: '#ffffff',
+                pointBorderWidth: 2,
+                pointRadius: 3,
+                pointHoverRadius: 7,
+                tension: 0.1
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+            y: {
+                beginAtZero: true,
+                title: {
+                    display: true,
+                    text: 'Duration (minutes)'
+                }
+            },
+            x: {
+                title: {
+                    display: true,
+                    text: 'Habits'
+                }
+            }
+        }
+    }
+});
+</script>
+
+ Ваши привычки с целями:
+  Ваши привычки на время:
+    {% for i in goal_habits %}
+  <p>
+    <div>
+
+    <div class="habbit_block">
+    <p><h2>Название: {{ i.title }} </h3></p>
+    <p>Дата начала: {{ i.start_date }} </p>
+    <p>Дата окончания: {{ i.end_date }} </p>
+         </strong> </p>
+    
+    <p> Категория:
+    {% for tag in i.tags.all %}
+      {{ tag.name }}{% if not forloop.last %}, {% endif %}
+    {% empty %}
+      (нет тегов)
+    {% endfor %}</p>
+    <p><a class="links"  href="{% url 'goal_habit_delete' i.id %}">Удалить</a> |
+    <a class="links" href="{% url 'goal_habit_detail' i.id %}">Детали</a> |
+    
+    
+    </div>
+
+    
+
+   
+    
+  </p>
+{% endfor %}
+</html>

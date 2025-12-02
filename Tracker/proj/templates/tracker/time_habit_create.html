@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+  <h1>Создать привычку на время</h1>
+
+  <form method="post">
+    {% csrf_token %}
+
+    {# Показываем ошибки формы — не относящиеся к конкретному полю #}
+    {% if form.non_field_errors %}
+      <div class="errors">
+        {{ form.non_field_errors }}
+      </div>
+    {% endif %}
+
+    <div>
+      {{ form.title.label_tag }}  
+      {{ form.title }}  
+      {% if form.title.errors %}
+        <div class="field-errors">{{ form.title.errors }}</div>
+      {% endif %}
+    </div>
+
+    <div>
+      {{ form.description.label_tag }}
+      {{ form.description }}
+      {% if form.description.errors %}
+        <div class="field-errors">{{ form.description.errors }}</div>
+      {% endif %}
+    </div>
+
+    <div>
+      {{ form.start_date.label_tag }}
+      {{ form.start_date }}
+      {% if form.start_date.errors %}
+        <div class="field-errors">{{ form.start_date.errors }}</div>
+      {% endif %}
+    </div>
+
+    <div>
+      {{ form.end_date.label_tag }}
+      {{ form.end_date }}
+      {% if form.end_date.errors %}
+        <div class="field-errors">{{ form.end_date.errors }}</div>
+      {% endif %}
+    </div>
+
+    <div>
+      {{ form.target_duration.label_tag }}
+      {{ form.target_duration }}
+      {% if form.target_duration.errors %}
+        <div class="field-errors">{{ form.target_duration.errors }}</div>
+      {% endif %}
+    </div>
+
+    <div>
+      {{ form.tags.label_tag }}
+      {{ form.tags }}  {# так как у тебя CheckboxSelectMultiple — это чекбоксы #}
+      {% if form.tags.errors %}
+        <div class="field-errors">{{ form.tags.errors }}</div>
+      {% endif %}
+    </div>
+
+    <button type="submit">Создать привычку</button>
+  </form>
+
+</body>
+</html>
